@@ -5,18 +5,32 @@ const Folder = ({ explorer }) => {
     console.log(explorer, "explorerData");
     const [expand, setExpand] = useState(false)
 
-    if (explorer.isFolder) {
+    const[showInput, setShowInput]=useState({
+        visible: false,
+        isFolder: null
+    })
 
+    if (explorer.isFolder) {
         return (
             <div style={{ margin: "1em" }} >
                 <div onClick={() => { setExpand(!expand) }}>
-                    📁 {explorer.name}
+                    <span> 
+                        📁 {explorer.name}
+                        </span>
+                        <div>
+                            <button>
+                                Folder +
+                            </button>
+                            <button>
+                                File +
+                            </button>
+                        </div>
                 </div>
                 <div style={{ display: expand ? "block" : "none" }}>
                     {expand && (
                         <div>
                             {(explorer.items ?? []).map((child) => (
-                                <Folder key={child.id} explorer={child} />
+                                <Folder key={child.id} explorer={child}/>
                             ))}
                         </div>
                     )}
